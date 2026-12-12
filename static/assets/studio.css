@@ -263,3 +263,30 @@ textarea { min-height: 96px; resize: vertical; }
 .stack-rail .rail-block:first-child { border-top: 0; }
 .stack-rail .rail-scroll { flex: 1; min-height: 0; }
 .strip { display: none !important; }
+
+/* 切口 06：TMC 事件体畸形闸门口径 */
+.tmc-line { padding: 4px 0; }
+.tmc-bad { color: var(--coral); }
+.gate-card {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 10px;
+  background: var(--panel-2);
+}
+.gate-card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.gate-lamp {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-style: normal;
+}
+.gate-ok { border-color: var(--ok); }
+.gate-ok .gate-lamp { background: var(--ok); color: #14241a; }
+.gate-bad { border-color: var(--coral); }
+.gate-bad .gate-lamp { background: var(--coral); color: #2a120c; }

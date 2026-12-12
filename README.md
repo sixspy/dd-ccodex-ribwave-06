@@ -36,3 +36,4 @@ uvicorn ribwave.app:app --host 127.0.0.1 --port 15211
 - `GET /api/studio/on-air`
 - `GET /api/studio/scrap`
 - `GET /api/studio/power`
+- `GET /api/studio/airworthiness` 右轨齐套可播闸门，与事件解析面、正式播出册同源

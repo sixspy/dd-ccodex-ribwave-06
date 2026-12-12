@@ -104,6 +104,9 @@ def _segment(view: dict) -> tuple[int, str]:
     clock = view.get("clock") or None
     if clock and clock.get("ok") and clock.get("iso"):
         return 0, str(clock["iso"])
+    tmc = view.get("tmc") or None
+    if tmc and tmc.get("ok"):
+        return 0, f"{tmc['location_name']}·{tmc['event_text']}"
     if view.get("ps_pair"):
         return int(view.get("ps_address") or 0), str(view["ps_pair"])
     return 0, ""

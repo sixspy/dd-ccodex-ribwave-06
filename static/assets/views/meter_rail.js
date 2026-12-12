@@ -3,6 +3,7 @@ window.MeterRail = {
     power: { type: Array, default: () => [] },
     onAir: { type: Array, default: () => [] },
     scrap: { type: Array, default: () => [] },
+    airworthiness: { type: Object, default: null },
   },
   computed: {
     aired() {
@@ -33,6 +34,24 @@ window.MeterRail = {
       <section class="rail-block">
         <header class="rail-head"><p class="eyebrow">右轨</p><h2>发射功率针</h2></header>
         <div class="rail-scroll">
+          <article
+            v-if="airworthiness"
+            class="gate-card"
+            :class="airworthiness.airable ? 'gate-ok' : 'gate-bad'"
+          >
+            <header>
+              <strong>齐套可播闸门</strong>
+              <span class="gate-lamp">{{ airworthiness.airable ? '齐套可播' : '禁播挂账' }}</span>
+            </header>
+            <div class="sub">
+              畸形 TMC 废组 {{ airworthiness.tmc_blocked }} 条
+              · 播出册 {{ airworthiness.air_total }} 条
+              · 废组匣 {{ airworthiness.scrap_total }} 条
+            </div>
+            <div class="sub" v-if="!airworthiness.books_consistent || airworthiness.tmc_in_air_book">
+              两册账目对不拢，强制红灯
+            </div>
+          </article>
           <article v-for="needle in power" :key="needle.site_code" class="needle" :class="{ hot: needle.over }">
             <header>
               <strong>{{ needle.site_name }}</strong>

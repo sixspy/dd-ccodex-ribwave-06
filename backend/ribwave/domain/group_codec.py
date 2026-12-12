@@ -22,6 +22,7 @@ from ribwave.domain.crc16 import RdsCheckword
 from ribwave.domain.models import BlockReport, RdsGroup, Reason
 from ribwave.domain.pty_names import pty_name
 from ribwave.domain.radiotext import read_radiotext, text_fields
+from ribwave.domain.tmc_body import TMC_BODY_CODE, TMC_GROUP_TYPE, encode_body, read_tmc
 from ribwave.domain.uecp_frame import MEC_PI, UecpError, parse_frame
 
 
@@ -153,6 +154,31 @@ class GroupCodec:
         aux, block_c, block_d = clock_words(mjd, hour, minute, offset_sign, half_hours)
         return self.build(pi, 4, "A", tp, pty, aux, block_c, block_d)
 
+    def build_tmc(
+        self,
+        pi: int,
+        tp: int,
+        pty: int,
+        service_id: int,
+        group_flag: int,
+        direction: int,
+        extent: int,
+        location: int,
+        event_code: int,
+        prefix: int = 0b00,
+        aux: int = 0,
+    ) -> RdsGroup:
+        block_c, block_d = encode_body(
+            service_id=service_id,
+            group_flag=group_flag,
+            direction=direction,
+            extent=extent,
+            location=location,
+            event_code=event_code,
+            prefix=prefix,
+        )
+        return self.build(pi, TMC_GROUP_TYPE, "A", tp, pty, aux & 0x1F, block_c, block_d)
+
     def interpret(self, group: RdsGroup) -> dict:
         reasons: list[Reason] = []
         for report in group.reports:
@@ -196,6 +222,10 @@ class GroupCodec:
         if clock is not None and not clock["ok"]:
             reasons.append(Reason("CLOCK_BAD", str(clock.get("text") or "时钟读不断")))
 
+        tmc = read_tmc(group)
+        if tmc is not None and not tmc["ok"]:
+            reasons.append(Reason(TMC_BODY_CODE, str(tmc["reason"]["text"])))
+
         return {
             "reasons": _dedup(reasons),
             "af": af,
@@ -206,6 +236,7 @@ class GroupCodec:
             "di": di,
             "radiotext": radio,
             "clock": clock,
+            "tmc": tmc,
             "pty_name": pty_name(group.pty),
         }
 

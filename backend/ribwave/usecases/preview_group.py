@@ -93,6 +93,7 @@ class PreviewGroup:
                 "ps_pair": reading["ps_pair"],
                 "radiotext": reading["radiotext"],
                 "clock": reading["clock"],
+                "tmc": reading["tmc"],
             }
         )
         payload["power"] = needle_view
@@ -129,6 +130,7 @@ def _blank(reasons: list[Reason], normalized: str = "", uecp: dict | None = None
         "ps_pair": "",
         "radiotext": None,
         "clock": None,
+        "tmc": None,
         "uecp": uecp,
         "power": None,
     }

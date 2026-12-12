@@ -44,3 +44,7 @@ class AirRepo:
             (int(limit),),
         )
         return [AirSlot.from_mapping(row) for row in rows]
+
+    def count_all(self, con: DeskConnection) -> int:
+        row = con.one("SELECT COUNT(*) AS n FROM on_air_slots")
+        return int(row["n"]) if row else 0

@@ -57,6 +57,16 @@ window.BlockDeck = {
           <span v-if="preview.clock && preview.clock.iso"> · {{ preview.clock.iso }}</span>
           <span v-if="preview.radiotext && preview.radiotext.text"> · 文本 {{ preview.radiotext.text }}</span>
         </div>
+        <div class="sub tmc-line" v-if="preview.tmc">
+          <template v-if="preview.tmc.ok">
+            TMC 交通事件 · 路段 {{ preview.tmc.location_name }}（{{ preview.tmc.location }}）
+            · {{ preview.tmc.event_text }}（事件码 {{ preview.tmc.event_code }}）
+            · 影响范围 {{ preview.tmc.extent }} · 方向 {{ preview.tmc.direction ? '逆向' : '顺向' }}
+          </template>
+          <template v-else>
+            <b class="tmc-bad">TMC 事件体畸形 · 拒播</b>
+          </template>
+        </div>
         <div class="sub">{{ afText }}</div>
         <ul class="reasons" v-if="preview.reasons && preview.reasons.length">
           <li v-for="(reason, index) in preview.reasons" :key="index">{{ reason.text }}</li>

@@ -39,3 +39,14 @@ class ScrapRepo:
             (int(limit),),
         )
         return [ScrapTicket.from_mapping(row) for row in rows]
+
+    def count_by_reason(self, con: DeskConnection, reason_code: str) -> int:
+        row = con.one(
+            "SELECT COUNT(*) AS n FROM reject_pile WHERE reason_code = ?",
+            (str(reason_code),),
+        )
+        return int(row["n"]) if row else 0
+
+    def count_all(self, con: DeskConnection) -> int:
+        row = con.one("SELECT COUNT(*) AS n FROM reject_pile")
+        return int(row["n"]) if row else 0

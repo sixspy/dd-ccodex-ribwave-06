@@ -15,6 +15,7 @@ from ribwave.api.deps import require_staff
 from ribwave.api.schemas import DecodeBody, LoginBody, PushBody
 from ribwave.config import Settings, load_settings
 from ribwave.repos.base import DeskConnection
+from ribwave.usecases.airworthiness import AirworthinessBoard
 from ribwave.usecases.boot_desk import BootDesk
 from ribwave.usecases.faults import DeskFault
 from ribwave.usecases.login_staff import LoginStaff
@@ -31,6 +32,7 @@ def build_router(settings: Settings):
     preview = PreviewGroup(settings)
     submit = SubmitReel(settings)
     boards = StudioBoards(settings)
+    airworthiness = AirworthinessBoard(settings)
 
     @router.post("/api/studio/login")
     def studio_login(body: LoginBody) -> dict:
@@ -75,6 +77,11 @@ def build_router(settings: Settings):
     def studio_power(staff: dict = Depends(require_staff)) -> list:
         del staff
         return boards.power_needles()
+
+    @router.get("/api/studio/airworthiness")
+    def studio_airworthiness(staff: dict = Depends(require_staff)) -> dict:
+        del staff
+        return airworthiness.reading()
 
     return router
 
